@@ -1,0 +1,414 @@
+/* ============================================================
+   SUVA DASHBOARD — dashboard.css
+   Estilos específicos del panel de control de red
+============================================================ */
+
+/* ============================================================
+   HERO MINI (dashboard no tiene hero full)
+============================================================ */
+.dash-hero {
+    padding: 60px 60px 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dash-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.dash-headline {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.dash-sub {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    max-width: 460px;
+}
+
+/* LIVE INDICATOR */
+.live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-ok);
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+    vertical-align: middle;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+/* ============================================================
+   STATS ROW
+============================================================ */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+}
+
+.stat-cell {
+    padding: 32px 40px;
+    border-right: 1px solid var(--border);
+}
+
+.stat-cell:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-unit {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   MAIN GRID
+============================================================ */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0;
+    padding: 60px;
+    gap: 1px;
+    background: var(--border);
+}
+
+.dashboard-grid > * {
+    background: var(--bg);
+}
+
+/* ============================================================
+   ANALIZADOR (formulario principal)
+============================================================ */
+.analyzer-panel {
+    padding: 40px;
+    background: var(--bg-card);
+}
+
+.panel-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.panel-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+/* INPUT GROUP */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.input-field:focus {
+    border-color: var(--border-mid);
+}
+
+/* RADIO GROUP */
+.radio-group {
+    display: flex;
+    gap: 0;
+    margin-bottom: 32px;
+}
+
+.radio-option {
+    flex: 1;
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+}
+
+.radio-option label {
+    display: block;
+    padding: 12px 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    margin-left: -1px;
+}
+
+.radio-option input[type="radio"]:checked + label {
+    color: var(--text-primary);
+    border-color: var(--accent);
+    background: var(--bg-card-alt);
+    z-index: 1;
+    position: relative;
+}
+
+/* SUBMIT BTN */
+.btn-analyze {
+    width: 100%;
+    padding: 14px 24px;
+    background: var(--accent);
+    border: none;
+    color: #0a0a0a;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-analyze:hover  { opacity: 0.85; }
+.btn-analyze:active { transform: scale(0.99); }
+
+/* RESULTADO */
+.result-box {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    min-height: 64px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.3s;
+}
+
+.result-box.ok   { border-color: var(--accent-ok); }
+.result-box.warn { border-color: var(--accent-warn); }
+.result-box.err  { border-color: var(--accent-err); }
+.result-box.idle { color: var(--text-muted); font-style: italic; }
+
+/* ============================================================
+   LATERAL — INFO CARDS
+============================================================ */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-card {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+}
+
+.info-card:last-child {
+    border-bottom: none;
+    flex: 1;
+}
+
+.info-title {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* UMBRAL TABLE */
+.threshold-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.threshold-table tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.threshold-table tr:last-child {
+    border-bottom: none;
+}
+
+.threshold-table td {
+    padding: 10px 0;
+    font-size: 12px;
+}
+
+.threshold-table td:last-child {
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* RESTRICCIONES */
+.restriction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.restriction-item:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+   HISTORIAL
+============================================================ */
+.history-section {
+    padding: 60px;
+    padding-top: 0;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+}
+
+.history-table thead tr {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+.history-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.history-table td {
+    padding: 16px 20px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-table tbody tr {
+    transition: background 0.15s;
+}
+
+.history-table tbody tr:hover {
+    background: var(--bg-card-alt);
+}
+
+.empty-history {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-style: italic;
+    border: 1px solid var(--border);
+}
+
+/* ============================================================
+   LATENCIA BAR (visual indicator en la tabla)
+============================================================ */
+.latency-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.latency-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    max-width: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.latency-bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--accent-ok);
+    transition: width 0.4s ease;
+}
+
+.latency-bar-fill.warn { background: var(--accent-warn); }
+.latency-bar-fill.err  { background: var(--accent-err); }
+
+/* ============================================================
+   CLEAR HISTORY BTN
+============================================================ */
+.btn-clear {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-clear:hover {
+    border-color: var(--accent-err);
+    color: var(--accent-err);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 960px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-grid { grid-template-columns: 1fr; padding: 20px; }
+    .dash-hero { padding: 40px 20px 30px; }
+    .history-section { padding: 20px; }
+    .stat-cell { padding: 24px; }
+}
+
+@media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .dash-headline { font-size: 30px; }
+}

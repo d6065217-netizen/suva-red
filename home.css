@@ -1,0 +1,131 @@
+/* ============================================================
+   SUVA HOME — home.css
+   Estilos específicos de la página de inicio (hero, cards, form básico)
+============================================================ */
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero {
+    min-height: 100vh;
+    padding: 140px 60px 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.hero-headline {
+    font-family: var(--font-display);
+    font-size: 70px;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.hero-body {
+    margin-top: 20px;
+    max-width: 500px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.hero-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+}
+
+/* ============================================================
+   SECTION
+============================================================ */
+#areas {
+    padding: 100px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================================
+   CARD
+============================================================ */
+.areas-grid {
+    border: 1px solid var(--border);
+}
+
+.area-card {
+    padding: 40px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+.area-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.area-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   INPUTS BÁSICOS (home)
+============================================================ */
+.input-field,
+input[type="number"] {
+    margin-top: 20px;
+    padding: 10px 14px;
+    width: 260px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-field:focus,
+input[type="number"]:focus {
+    border-color: var(--border-mid);
+}
+
+label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* ============================================================
+   BOTÓN
+============================================================ */
+button[type="submit"] {
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    color: #0a0a0a;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+}
+
+button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+/* ============================================================
+   RESULTADO
+============================================================ */
+#resultado {
+    margin-top: 20px;
+    font-size: 14px;
+    min-height: 24px;
+}

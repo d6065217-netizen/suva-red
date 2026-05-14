@@ -1,0 +1,283 @@
+/* ============================================================
+   SUVA DESIGN SYSTEM — styles.css
+   Shared variables, reset, nav, footer, utilities
+============================================================ */
+
+/* FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap');
+
+/* ============================================================
+   VARIABLES — DARK (default)
+============================================================ */
+:root {
+    --bg:           #0a0a0a;
+    --bg-card:      #141414;
+    --bg-card-alt:  #1a1a1a;
+    --border:       rgba(255,255,255,0.08);
+    --border-mid:   rgba(255,255,255,0.14);
+
+    --text-primary:   #f0ede8;
+    --text-secondary: #888880;
+    --text-muted:     #444;
+
+    --accent:       #c8c0b0;
+    --accent-ok:    #4caf82;
+    --accent-warn:  #c8a84b;
+    --accent-err:   #c85050;
+
+    --font-display: 'Syne', sans-serif;
+    --font-mono:    'DM Mono', monospace;
+
+    --transition: 0.3s ease;
+}
+
+/* ============================================================
+   VARIABLES — LIGHT
+============================================================ */
+html[data-theme="light"] {
+    --bg:           #f5f5f5;
+    --bg-card:      #ffffff;
+    --bg-card-alt:  #f0f0f0;
+    --border:       rgba(0,0,0,0.08);
+    --border-mid:   rgba(0,0,0,0.14);
+
+    --text-primary:   #111;
+    --text-secondary: #555;
+    --text-muted:     #999;
+
+    --accent:       #111;
+}
+
+/* ============================================================
+   RESET
+============================================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    transition: background var(--transition), color var(--transition);
+    min-height: 100vh;
+}
+
+/* ============================================================
+   GRID BACKGROUND
+============================================================ */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+html[data-theme="light"] body::before {
+    background:
+        linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+}
+
+/* ============================================================
+   NAV
+============================================================ */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    transition: background var(--transition);
+}
+
+html[data-theme="light"] nav {
+    background: rgba(245,245,245,0.88);
+}
+
+.nav-logo img {
+    height: 44px;
+    display: block;
+    transition: opacity 0.2s;
+}
+
+.nav-center {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-descriptor {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary);
+    border-color: var(--border-mid);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#themeToggle {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 14px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+#themeToggle:hover {
+    border-color: var(--border-mid);
+    color: var(--text-primary);
+}
+
+/* ============================================================
+   LAYOUT WRAPPER
+============================================================ */
+.page-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 60px;
+}
+
+/* ============================================================
+   SECTION HEADER (shared pattern)
+============================================================ */
+.section-header {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-number {
+    font-size: 10px;
+    color: var(--text-muted);
+    min-width: 20px;
+}
+
+.section-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ============================================================
+   CARD (shared pattern)
+============================================================ */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 32px;
+}
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   STATUS BADGES
+============================================================ */
+.badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+}
+
+.badge-ok   { color: var(--accent-ok); }
+.badge-warn { color: var(--accent-warn); }
+.badge-err  { color: var(--accent-err); }
+.badge-idle { color: var(--text-muted); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+}
+
+.footer-desc,
+.footer-legal {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   UTILITY
+============================================================ */
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+
+.text-ok   { color: var(--accent-ok); }
+.text-warn { color: var(--accent-warn); }
+.text-err  { color: var(--accent-err); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }

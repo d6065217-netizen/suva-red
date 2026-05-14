@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUVA — Dashboard de Red</title>
+
+    <!-- Design System compartido -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Estilos específicos del dashboard -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav>
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">
+            <img id="logo"
+                 src="{{ url_for('static', filename='Suva-oscuro.png') }}"
+                 alt="SUVA">
+        </a>
+    </div>
+
+    <div class="nav-center">
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">INICIO</a></li>
+            <li><a href="{{ url_for('dashboard') }}" class="active">DASHBOARD</a></li>
+        </ul>
+    </div>
+
+    <div class="nav-right">
+        <button id="themeToggle" aria-label="Cambiar tema">☀</button>
+    </div>
+</nav>
+
+<!-- ── PAGE CONTENT ──────────────────────────────────────── -->
+<div class="page-content">
+
+    <!-- HERO DEL DASHBOARD -->
+    <div class="dash-hero">
+        <div class="dash-tag">PANEL DE CONTROL</div>
+        <h1 class="dash-headline">Dashboard de Red</h1>
+        <p class="dash-sub">
+            <span class="live-dot"></span>
+            Monitoreo y análisis de conectividad universitaria en tiempo real.
+        </p>
+    </div>
+
+    <!-- ── STATS ROW ────────────────────────────────────── -->
+    <div class="stats-row">
+        <div class="stat-cell">
+            <div class="stat-label">ANÁLISIS TOTALES</div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-unit">REGISTROS</div>
+        </div>
+
+        <div class="stat-cell">
+            <div class="stat-label">LATENCIA PROMEDIO</div>
+            <div class="stat-value" id="statAvg">—</div>
+            <div class="stat-unit">MILISEGUNDOS</div>
+        </div>
+
+        <div class="stat-cell">
+            <div class="stat-label">CONEXIONES OK</div>
+            <div class="stat-value text-ok" id="statPct">—</div>
+            <div class="stat-unit">DE ANÁLISIS DIRECTOS</div>
+        </div>
+
+        <div class="stat-cell">
+            <div class="stat-label">BLOQUEADOS (VPN/DNS)</div>
+            <div class="stat-value text-err" id="statBloq">0</div>
+            <div class="stat-unit">INTENTOS RESTRINGIDOS</div>
+        </div>
+    </div>
+
+    <!-- ── DASHBOARD GRID ──────────────────────────────── -->
+    <div class="dashboard-grid">
+
+        <!-- PANEL IZQUIERDO: Analizador -->
+        <div class="analyzer-panel">
+            <div class="panel-title">Analizador de Latencia</div>
+            <p class="panel-sub">Ingrese los datos de su conexión actual para obtener un diagnóstico.</p>
+
+            <form id="analyzerForm" method="POST" action="{{ url_for('dashboard') }}">
+
+                <div class="input-group">
+                    <label class="input-label" for="latencia">LATENCIA (ms)</label>
+                    <input
+                        class="input-field"
+                        id="latencia"
+                        type="number"
+                        name="latencia"
+                        placeholder="Ej: 45"
+                        min="0"
+                        max="9999"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">ESTADO DE RED</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="sinVPN" name="estado" value="n" required>
+                            <label for="sinVPN">SIN VPN / DNS</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="conVPN" name="estado" value="y">
+                            <label for="conVPN">CON VPN / DNS</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-analyze" type="submit">ANALIZAR CONEXIÓN</button>
+
+            </form>
+
+            <!-- RESULTADO del servidor -->
+            <div class="result-box idle"
+                 id="resultBox"
+                 data-tipo="{{ resultado_tipo }}"
+                 data-texto="{{ resultado_texto }}">
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO: Info -->
+        <div class="side-panel">
+
+            <!-- Umbrales -->
+            <div class="info-card">
+                <div class="info-title">UMBRALES DE LATENCIA</div>
+                <table class="threshold-table">
+                    <tr>
+                        <td><span class="badge badge-ok">OK</span></td>
+                        <td>0 — 50 ms</td>
+                        <td>Conexión óptima</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warn">WARN</span></td>
+                        <td>51 — 150 ms</td>
+                        <td>Intermedio</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-err">ERR</span></td>
+                        <td>&gt; 150 ms</td>
+                        <td>Conexión baja</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Restricciones -->
+            <div class="info-card">
+                <div class="info-title">POLÍTICA UNIVERSITARIA</div>
+                <div class="restriction-item">
+                    <span>VPN</span>
+                    <span class="badge badge-err">BLOQUEADO</span>
+                </div>
+                <div class="restriction-item">
+                    <span>DNS Alternativo</span>
+                    <span class="badge badge-err">BLOQUEADO</span>
+                </div>
+                <div class="restriction-item">
+                    <span>Red Directa</span>
+                    <span class="badge badge-ok">PERMITIDO</span>
+                </div>
+            </div>
+
+            <!-- Info sistema -->
+            <div class="info-card">
+                <div class="info-title">SISTEMA</div>
+                <div class="restriction-item">
+                    <span class="text-muted">Versión</span>
+                    <span>SUVA NET v1.1</span>
+                </div>
+                <div class="restriction-item">
+                    <span class="text-muted">Historial</span>
+                    <span>Últimos 20 registros</span>
+                </div>
+                <div class="restriction-item">
+                    <span class="text-muted">Almacenamiento</span>
+                    <span>Local (navegador)</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── HISTORIAL ─────────────────────────────────────── -->
+    <div class="history-section">
+
+        <div class="section-header">
+            <div class="section-number">02</div>
+            <div class="section-title">HISTORIAL DE ANÁLISIS</div>
+            <div class="section-line"></div>
+            <button class="btn-clear" id="clearHistory">LIMPIAR</button>
+        </div>
+
+        <table class="history-table" id="historyTable">
+            <thead>
+                <tr>
+                    <th>FECHA / HORA</th>
+                    <th>LATENCIA</th>
+                    <th>CONEXIÓN</th>
+                    <th>ESTADO</th>
+                    <th>DIAGNÓSTICO</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
+
+        <div class="empty-history" id="historyEmpty">
+            Sin registros aún — realice su primer análisis.
+        </div>
+
+    </div>
+
+</div><!-- /page-content -->
+
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer>
+    <div class="footer-desc">Enterprise Software Architecture</div>
+    <div class="footer-legal">© 2026 SUVA S.A.S</div>
+</footer>
+
+<!-- Variables de logo para JS (Jinja2) -->
+<script>
+    const LOGO_DARK  = "{{ url_for('static', filename='Suva-oscuro.png') }}";
+    const LOGO_LIGHT = "{{ url_for('static', filename='Suva-claro.png') }}";
+</script>
+
+<!-- Módulo compartido: tema -->
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+<!-- Módulo del dashboard -->
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+</body>
+</html>

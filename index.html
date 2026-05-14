@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUVA Network</title>
+
+    <!-- Design System compartido -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Estilos específicos de esta página -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav>
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">
+            <img id="logo"
+                 src="{{ url_for('static', filename='Suva-oscuro.png') }}"
+                 alt="SUVA">
+        </a>
+    </div>
+
+    <div class="nav-center">
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}" class="active">INICIO</a></li>
+            <li><a href="{{ url_for('dashboard') }}">DASHBOARD</a></li>
+        </ul>
+    </div>
+
+    <div class="nav-right">
+        <button id="themeToggle" aria-label="Cambiar tema">☀</button>
+    </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section id="hero">
+    <div class="hero-tag">SISTEMA</div>
+
+    <h1 class="hero-headline">
+        Analizador<br>de Red
+    </h1>
+
+    <p class="hero-body">
+        Evaluación basada en latencia y restricciones de conexión universitaria.
+    </p>
+
+    <div class="hero-divider"></div>
+</section>
+
+<!-- ── ANÁLISIS ──────────────────────────────────────────── -->
+<section id="areas">
+
+    <div class="section-header">
+        <div class="section-number">01</div>
+        <div class="section-title">ANÁLISIS</div>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="areas-grid">
+        <div class="area-card">
+
+            <div class="area-name">Latencia de Internet</div>
+            <p class="area-desc">Ingrese la latencia y el estado de su red</p>
+
+            <form method="POST">
+
+                <input
+                    class="input-field"
+                    type="number"
+                    name="latencia"
+                    placeholder="Latencia en ms"
+                    min="0"
+                    max="9999"
+                    required>
+
+                <br><br>
+
+                <label>
+                    <input type="radio" name="estado" value="n" required>
+                    Sin VPN / DNS
+                </label>
+
+                <br>
+
+                <label>
+                    <input type="radio" name="estado" value="y">
+                    Con VPN / DNS
+                </label>
+
+                <br><br>
+
+                <button type="submit">Analizar</button>
+
+            </form>
+
+            <p id="resultado" style="margin-top:20px;">{{ resultado }}</p>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer>
+    <div class="footer-desc">Enterprise Software Architecture</div>
+    <div class="footer-legal">© 2026 SUVA S.A.S</div>
+</footer>
+
+<!-- Variables de logo para JS -->
+<script>
+    const LOGO_DARK  = "{{ url_for('static', filename='Suva-oscuro.png') }}";
+    const LOGO_LIGHT = "{{ url_for('static', filename='Suva-claro.png') }}";
+</script>
+
+<!-- Módulo compartido: tema -->
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+
+</body>
+</html>
